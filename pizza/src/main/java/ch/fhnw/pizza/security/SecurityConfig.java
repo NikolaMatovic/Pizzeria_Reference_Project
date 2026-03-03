@@ -26,13 +26,13 @@ public class SecurityConfig {
 
         return new InMemoryUserDetailsManager(
             User.withUsername("myuser")
-                //.password("{noop}password") //create user with an encrypted password instead of the plain text password
-                .password("{bcrypt}$2a$10$9fxQtdWuRaYn5UchAm5iAexbPi7tmRadnDogJwXPR9fVDJyt9g/su")
+                .password("{noop}password") //create user with an encrypted password instead of the plain text password
+                //.password("{bcrypt}$2a$10$9fxQtdWuRaYn5UchAm5iAexbPi7tmRadnDogJwXPR9fVDJyt9g/su")
                 .authorities("READ","ROLE_USER")
                 .build(), 
             User.withUsername("myadmin")
-                //.password("{noop}password") //create user with an encrypted password instead of the plain text password
-                .password("{bcrypt}$2a$10$9fxQtdWuRaYn5UchAm5iAexbPi7tmRadnDogJwXPR9fVDJyt9g/su")
+                .password("{noop}password") //create user with an encrypted password instead of the plain text password
+                //.password("{bcrypt}$2a$10$9fxQtdWuRaYn5UchAm5iAexbPi7tmRadnDogJwXPR9fVDJyt9g/su")
                 .authorities("READ","ROLE_ADMIN")
                 .build());
 
@@ -55,7 +55,7 @@ public class SecurityConfig {
                         .anyRequest().hasAuthority("SCOPE_READ")           
                 )       
                 .headers(headers -> headers.frameOptions(frameOptions -> frameOptions.disable())) //needed to allow access to the h2-console
-                .formLogin(withDefaults()) //need to include a static import for withDefaults, see the imports at the top of the file
+                //.formLogin(withDefaults()) //need to include a static import for withDefaults, see the imports at the top of the file
                 .httpBasic(withDefaults())
                 .build(); 
     } 
